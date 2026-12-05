@@ -1,103 +1,220 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blade Control - 隐私政策</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f5f7;
-        }
-        h1 {
-            color: #1d1d1f;
-            font-size: 28px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #d2d2d7;
-            padding-bottom: 15px;
-        }
-        h2 {
-            color: #1d1d1f;
-            font-size: 20px;
-            margin-top: 30px;
-            margin-bottom: 15px;
-        }
-        p {
-            color: #333;
-            margin-bottom: 12px;
-        }
-        ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
-        }
-        li {
-            margin-bottom: 8px;
-        }
-        .contact {
-            background-color: #f0f0f5;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-        }
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #d2d2d7;
-            color: #86868b;
-            font-size: 14px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BladeController iOS App 隐私政策：不收集个人数据，不需要账号，不含广告、分析或追踪。">
+<meta name="theme-color" content="#0b1416">
+<title>BladeController - 隐私政策</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --panel: #ffffff;
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --line: #e3e3e8;
+    --accent: #0a8f84;
+    --accent-soft: #e6f6f4;
+    --code: #f0f0f5;
+    --shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #070d0e;
+      --panel: #0f1719;
+      --text: #f1f7f6;
+      --muted: #9aa7a6;
+      --line: #223032;
+      --accent: #4fe0d1;
+      --accent-soft: #122524;
+      --code: #121d1f;
+      --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 22px 72px; }
+  header {
+    position: sticky; top: 0; z-index: 5;
+    backdrop-filter: saturate(180%) blur(16px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 820px; margin: 0 auto; padding: 14px 22px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .brand { font-weight: 700; letter-spacing: .01em; }
+  .brand span { color: var(--accent); }
+  .nav-links { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+  .hero { padding: 58px 0 6px; }
+  .eyebrow {
+    font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 12px 0 14px; letter-spacing: -.02em; }
+  .lead { font-size: 17px; color: var(--muted); max-width: 680px; margin: 0; }
+  h2 { font-size: 22px; margin: 44px 0 12px; letter-spacing: -.01em; }
+  h3 { font-size: 15.5px; margin: 22px 0 6px; }
+  p { margin: 10px 0; }
+  ul { margin: 10px 0 10px 22px; padding: 0; }
+  li { margin: 7px 0; }
+  .summary {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    margin: 22px 0 4px;
+  }
+  .summary div {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 13px 16px; font-size: 14px; font-weight: 600;
+  }
+  .summary div span { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px; margin: 18px 0; box-shadow: var(--shadow);
+  }
+  .card h2 { margin-top: 0; }
+  code {
+    background: var(--code); padding: 2px 6px; border-radius: 6px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .92em;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: .02em; }
+  tr:last-child td { border-bottom: 0; }
+  .notice {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft); border-radius: 0 12px 12px 0;
+    padding: 14px 18px; margin: 16px 0;
+  }
+  .meta { color: var(--muted); font-size: 13.5px; }
+  footer {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px;
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+  }
+  footer a { color: var(--muted); }
+  @media (max-width: 560px) {
+    .nav { padding: 12px 18px; }
+    .nav-links { gap: 12px; font-size: 13px; }
+    .hero { padding-top: 40px; }
+    .summary { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+</style>
 </head>
 <body>
-    <h1>隐私政策</h1>
-    
-    <h2>1. 信息收集</h2>
-    <p>本应用重视您的隐私。我们不会收集、存储或传输您的个人身份信息。</p>
-    <p>当您使用本应用时：</p>
-    <ul>
-        <li>蓝牙连接信息仅用于与光剑设备通信，不会被记录或上传</li>
-        <li>应用设置（如颜色偏好、音量设置）仅存储在您的设备上</li>
-        <li>我们不会收集您的位置、通讯录或其他个人数据</li>
-    </ul>
-    
-    <h2>2. 数据存储</h2>
-    <p>所有应用数据均存储在您的设备本地：</p>
-    <ul>
-        <li>应用配置和用户偏好存储在 iOS 的 UserDefaults 中</li>
-        <li>蓝牙设备信息仅在连接期间临时使用</li>
-        <li>没有任何数据会被发送到外部服务器</li>
-    </ul>
-    
-    <h2>3. 蓝牙通信</h2>
-    <p>本应用通过蓝牙与光剑设备进行通信：</p>
-    <ul>
-        <li>通信内容包括颜色设置、音量控制、预设切换等</li>
-        <li>所有通信均为本地点对点连接</li>
-        <li>不会通过互联网传输任何数据</li>
-    </ul>
-    
-    <h2>4. 第三方服务</h2>
-    <p>本应用不使用任何第三方分析服务、广告服务或数据追踪工具。</p>
-    
-    <h2>5. 儿童隐私</h2>
-    <p>本应用适合所有年龄段用户使用，不会有意收集儿童信息。</p>
-    
-    <h2>6. 隐私政策变更</h2>
-    <p>我们可能会不时更新本隐私政策。更新后我们会在应用内通知用户。</p>
-    
-    <div class="contact">
-        <h2>联系我们</h2>
-        <p>如果您对隐私政策有任何疑问，请通过以下方式联系我们：</p>
-        <p><strong>邮箱：</strong>dev7005@163.com</p>
+<header>
+  <nav class="nav">
+    <div class="brand">Blade<span>Controller</span></div>
+    <div class="nav-links">
+      <a href="support.html">技术支持</a>
+      <a href="privacy.html">隐私政策</a>
     </div>
-    
-    <div class="footer">
-        <p>最后更新：2026年6月</p>
-    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Privacy</div>
+    <h1>BladeController 隐私政策</h1>
+    <p class="lead">本政策适用于 iOS 应用 BladeController（以下简称“本应用”）。本应用不需要账号，不收集个人身份信息，不含广告、分析或追踪工具，也不会把你的数据上传到开发者服务器。</p>
+    <p class="meta">生效日期：2026 年 12 月 5 日 · 最后更新：2026 年 12 月 5 日</p>
+  </section>
+
+  <div class="summary">
+    <div>不收集个人数据<span>无需姓名、邮箱、手机号或账号</span></div>
+    <div>无广告与追踪<span>不含第三方广告、分析或追踪 SDK</span></div>
+    <div>连接仅限本地<span>手机与 BladeController 设备直接通信</span></div>
+    <div>数据保存在本机<span>卸载 App 即可删除本地设置</span></div>
+  </div>
+
+  <h2>1. 本应用访问的信息</h2>
+  <p>为了连接和控制 BladeController 硬件，本应用会在你的设备上访问以下信息。这些信息仅用于实现对应功能，不会发送给开发者或第三方。</p>
+
+  <div class="card">
+    <h3>蓝牙</h3>
+    <p>用于发现和连接附近的 BladeController 设备。访问内容包括设备名称、设备标识、信号强度和连接状态；通信内容为点火/熄火、颜色、亮度、音量、光效、屏显与外接设备固件等控制命令。</p>
+    <p>最近连接的设备标识和自定义设备别名可能保存在本机，用于下次快速重连。</p>
+
+    <h3>本地网络 / Wi-Fi</h3>
+    <p>在 Wi-Fi 模式下，手机会连接设备自身的热点（<code>192.168.4.1</code>），用于上传光效、屏显内容、音效文件和外接设备固件。该通信仅发生在手机与设备之间，不经过互联网，也不经过开发者服务器。</p>
+
+    <h3>照片与视频</h3>
+    <p>当你为开机/待机画面选择图片或视频时，本应用通过 iOS 系统选择器只读取你明确选中的项目。所选内容仅在本机处理并发送到设备；开发者无法访问你的照片图库。</p>
+
+    <h3>文件</h3>
+    <p>当你选择固件包（<code>.saberfw</code>）或音效文件（<code>.wav</code>）时，本应用只读取你明确选择的文件，在本机校验、处理并发送到设备。</p>
+
+    <h3>本地设置</h3>
+    <p>主题、颜色预设、亮度/音量、设备别名、音效启用名单、自定义启动媒体等设置保存在 iOS 的 UserDefaults 或 App 沙盒中。它们不会离开你的手机，除非你主动导出或备份。</p>
+  </div>
+
+  <h2>2. 我们不收集的信息</h2>
+  <ul>
+    <li>不收集姓名、邮箱、手机号、通讯录、照片图库或任何账号信息。</li>
+    <li>不收集位置信息，也不请求定位权限。</li>
+    <li>不使用广告标识符（IDFA），不进行跨 App 或跨网站追踪。</li>
+    <li>不使用第三方分析、广告、崩溃统计或数据变现服务。</li>
+    <li>不向开发者服务器上传任何使用数据、音效、图片或固件。</li>
+  </ul>
+
+  <h2>3. 系统权限说明</h2>
+  <table>
+    <thead>
+      <tr><th>权限</th><th>用途</th><th>数据去向</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>蓝牙</td><td>发现、连接和控制 BladeController 设备</td><td>仅在手机与设备之间</td></tr>
+      <tr><td>本地网络</td><td>连接设备 Wi-Fi 热点，上传光效、屏显、音效和固件</td><td>仅在手机与设备之间</td></tr>
+      <tr><td>照片 / 视频</td><td>由你主动选择开机/待机媒体</td><td>本机处理，发送到设备</td></tr>
+      <tr><td>文件</td><td>由你主动选择固件或 WAV 文件</td><td>本机处理，发送到设备</td></tr>
+      <tr><td>位置</td><td>本应用不请求定位权限</td><td>不收集</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. 数据共享与第三方</h2>
+  <p>本应用不向任何第三方出售、出租或共享你的数据。应用内不包含第三方分析、广告或追踪 SDK。</p>
+  <p>App 的分发、系统备份和系统级诊断由 Apple 按其隐私政策处理，不属于本应用的数据收集行为。</p>
+
+  <h2>5. 数据保留与删除</h2>
+  <ul>
+    <li>本地设置保存在你的手机上，直到你在 App 内修改、重置，或卸载 App。</li>
+    <li>卸载 App 后，App 沙盒内的设置和自定义媒体会被删除；iOS 或 iCloud 备份可能按你的备份设置保留副本。</li>
+    <li>上传到 BladeController 设备的光效、音效和固件保存在设备本地，可通过 App 的「恢复出厂音效」或设备重置功能删除。</li>
+    <li>开发者服务器不保存上述数据，因此不存在服务器端删除请求。</li>
+  </ul>
+
+  <h2>6. 儿童隐私</h2>
+  <p>本应用适合所有年龄段用户使用，不会有意收集儿童的个人信息。若你认为儿童向我们提供了个人信息，请联系我们，我们会协助处理。</p>
+
+  <h2>7. 安全</h2>
+  <p>本应用与设备之间使用本地点对点连接，不通过互联网传输控制数据。设备 Wi-Fi 热点使用默认密码，建议在可信环境中使用，并在不使用 Wi-Fi 模式时切回蓝牙或关闭设备热点。</p>
+
+  <h2>8. 政策更新</h2>
+  <p>我们可能会因功能变化或法规要求更新本政策。更新后会修改本页面的“最后更新”日期；重大变化会在 App 内提示。</p>
+
+  <div class="card">
+    <h2>9. 联系我们</h2>
+    <p>如果你对本隐私政策或数据处理有任何疑问，请联系：</p>
+    <p>邮箱：<a href="mailto:dev7005@163.com">dev7005@163.com</a></p>
+    <p class="meta">我们通常会在 1–3 个工作日内回复。你也可以查看 <a href="support.html">技术支持</a> 页面获取连接、音效和固件升级说明。</p>
+  </div>
+
+  <footer>
+    <span>BladeController · App 版本 1.4.2 · 最后更新 2026-12-05</span>
+    <a href="support.html">技术支持</a>
+    <a href="index.html">返回首页</a>
+  </footer>
+</main>
 </body>
 </html>
